@@ -1,43 +1,43 @@
-import { ipcMain, BrowserWindow } from 'electron'
+import { ipcMain, BrowserWindow } from 'electron';
 
-let mainWindow: BrowserWindow | null = null
+let mainWindow: BrowserWindow | null = null;
 
 export function setMainWindow(window: BrowserWindow | null) {
-  mainWindow = window
+  mainWindow = window;
 }
 
 export function registerWindowHandlers() {
   ipcMain.handle('window:close', () => {
     if (mainWindow) {
-      mainWindow.close()
+      mainWindow.close();
     }
-  })
+  });
 
   ipcMain.handle('window:minimize', () => {
     if (mainWindow) {
-      mainWindow.minimize()
+      mainWindow.minimize();
     }
-  })
+  });
 
   ipcMain.handle('window:maximize', () => {
     if (mainWindow) {
       if (mainWindow.isMaximized()) {
-        mainWindow.unmaximize()
+        mainWindow.unmaximize();
       } else {
-        mainWindow.maximize()
+        mainWindow.maximize();
       }
     }
-  })
+  });
 
   ipcMain.handle('window:isMaximized', () => {
-    return mainWindow?.isMaximized() ?? false
-  })
+    return mainWindow?.isMaximized() ?? false;
+  });
 
   ipcMain.handle('window:setButtonVisibility', (_event, visible: boolean) => {
     if (mainWindow && process.platform === 'darwin') {
-      mainWindow.setWindowButtonVisibility(visible)
+      mainWindow.setWindowButtonVisibility(visible);
     }
-  })
+  });
 
   // Set up window state listeners when window is created
   // This will be called from main/index.ts after window creation
@@ -46,11 +46,11 @@ export function registerWindowHandlers() {
 export function setupWindowListeners() {
   if (mainWindow) {
     mainWindow.on('maximize', () => {
-      mainWindow?.webContents.send('window:maximized')
-    })
+      mainWindow?.webContents.send('window:maximized');
+    });
 
     mainWindow.on('unmaximize', () => {
-      mainWindow?.webContents.send('window:unmaximized')
-    })
+      mainWindow?.webContents.send('window:unmaximized');
+    });
   }
 }
