@@ -21,6 +21,11 @@ depends_on:
 
 Allow the user to view and edit markdown files from a connected local folder directly within the app. This is the first file-type-specific capability built on top of the local folder connection.
 
+## Notes
+**Suggested Library**
+
+`codemirror 6` + the `@codemirror/merge` extension is probably your best bet here. It has a proper inline merge view built in — unified single-pane with accept/reject per chunk. More embeddable than Monaco, lighter weight, and the merge extension was specifically designed for this kind of workflow. This is what tools like Replit and Obsidian itself actually use under the hood.
+
 ## Prerequisites / Dependencies
 
 - **[[local-folder-connection-type.story.md]]** — The app must be able to read and write files from a connected folder before it can render or edit them.
